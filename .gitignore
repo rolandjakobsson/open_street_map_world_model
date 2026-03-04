@@ -1,3 +1,6 @@
+# Large data and model files - store these separately (cloud storage, etc.)
+resources/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
