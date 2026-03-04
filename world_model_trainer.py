@@ -16,17 +16,17 @@ model = WorldModelPoC().to(device)
 optimizer = optim.Adam(model.parameters(), lr=1e-4)
 criterion = nn.MSELoss()
 
-dataset = AmsterdamDataset("resources/amsterdam_sequences.npz")
+dataset = AmsterdamDataset("resources/amsterdam_sequences_road_following.npz")
 loader = DataLoader(dataset, batch_size=32, shuffle=True)
 
 model_base_name = "resources/world_model"
 
-LOAD_EXISTING_MODEL = False
+LOAD_EXISTING_MODEL = True
 if LOAD_EXISTING_MODEL:
     model = WorldModelPoC().to(device)
-    model.load_state_dict(torch.load("resources/world_model_poc.pth"))
+    model.load_state_dict(torch.load("resources/world_model_fine_tuned_30.pth"))
 
-FINE_TUNE = False
+FINE_TUNE = True
 if FINE_TUNE:
     # 2. Sänk Learning Rate för finjustering
     optimizer = optim.Adam(model.parameters(), lr=1e-5) 

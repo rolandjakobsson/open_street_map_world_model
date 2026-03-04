@@ -94,7 +94,7 @@ class MapExplorer:
                 # pixel = self.img[int(curr_y), int(curr_x)]
                 # if pixel[2] > 200: valid_seq = False; break
 
-            if valid_seq:
+            if valid_seq and self.is_on_road(curr_x, curr_y):
                 dataset_frames.append(seq_f)
                 dataset_actions.append(seq_a)
                 pbar.update(1)
@@ -106,5 +106,5 @@ explorer = MapExplorer("resources/mega_map_cropped.png", crop_size=128)
 frames, actions = explorer.generate_dataset(num_seq=2000, seq_len=15)
 
 # Spara för hackathonet
-np.savez_compressed("resources/amsterdam_sequences_validation_set.npz", frames=frames, actions=actions)
+np.savez_compressed("resources/amsterdam_sequences_road_set.npz", frames=frames, actions=actions)
 print(f"Dataset klart! Form: {frames.shape}")

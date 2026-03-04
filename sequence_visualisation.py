@@ -81,4 +81,4 @@ def visualize_sequence(data_path):
 
 
 # Kör visualiseringen
-visualize_sequence("resources/amsterdam_sequences.npz")
+visualize_sequence("resources/amsterdam_sequences_road_following.npz")

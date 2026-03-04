@@ -13,10 +13,10 @@ from amsterdam_dataset import AmsterdamDataset
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 model = WorldModelPoC().to(device)
-model.load_state_dict(torch.load("resources/world_model_fine_tuned_20.pth", map_location=device))
+model.load_state_dict(torch.load("resources/world_model_final.pth", map_location=device))
 model.eval()
 
-dataset = AmsterdamDataset("resources/amsterdam_sequences.npz")
+dataset = AmsterdamDataset("resources/amsterdam_sequences_road_following.npz")
 
 
 
