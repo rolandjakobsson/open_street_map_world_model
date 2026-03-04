@@ -1,0 +1,11 @@
+# Python 3.10 recommended (developed on 3.10.14)
+# Install via: pip install -r requirements.txt
+
+torch==2.10.0
+numpy==1.26.4
+matplotlib==3.10.7
+# Headless OpenCV – no GTK/display dependencies required
+opencv-python-headless==4.11.0.86
+Pillow==12.0.0
+tqdm==4.60.0
+osmnx==2.0.7
